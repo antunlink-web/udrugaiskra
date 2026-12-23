@@ -39,6 +39,7 @@ import Projekti from "./pages/Projekti";
 import ProjektDetail from "./pages/ProjektDetail";
 import Suradnici from "./pages/Suradnici";
 import CmsProjectsPage from "./cms/projects/CmsProjectsPage";
+import { RouteSeo } from "./components/Seo";
 
 const ExternalRedirect = ({ to }: { to: string }) => {
   useEffect(() => {
@@ -58,6 +59,7 @@ const App = () => (
 
       <BrowserRouter>
         <ScrollToTop />
+        <RouteSeo />
 
         <CmsAuthProvider>
           <Routes>

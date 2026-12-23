@@ -6,6 +6,8 @@ export type ProjectEvent = {
   content?: unknown[];
   eventType?: string;
   status: string;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
   featuredMedia?: { url: string; altText?: string | null } | null;
   presentation?: Record<string, unknown>;
   metadata?: Record<string, unknown>;

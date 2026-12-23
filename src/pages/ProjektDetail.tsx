@@ -1,10 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Loader2, MapPin } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import PageLayout from "@/components/PageLayout";
 import { projectSections, type ProjectEvent } from "@/projects/types";
 import WorkshopGallery from "@/components/WorkshopGallery";
 import type { WorkshopMedia } from "@/data/workshops";
+import { useSeo } from "@/components/Seo";
+import { contentSummary, createSeoMetadata, safeDescription, SITE_NAME } from "@/lib/seo";
 
 const blocks = [
   ["about", "O projektu i ideji"],
@@ -40,6 +42,23 @@ export default function ProjektDetail() {
     })();
     return () => controller.abort();
   }, [slug]);
+
+  const seo = useMemo(() => {
+    if (!project || project.slug !== slug) return null;
+    const sections = projectSections(project);
+    return createSeoMetadata({
+      path: `/projekti/${project.slug}`,
+      title: project.seoTitle?.trim() || `${project.title} | ${SITE_NAME}`,
+      description: safeDescription(
+        project.seoDescription,
+        project.excerpt,
+        contentSummary(project.content),
+        sections.about,
+      ),
+      image: project.featuredMedia?.url,
+    });
+  }, [project, slug]);
+  useSeo(seo);
 
   if (loading) return <PageLayout><div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-20 text-muted-foreground"><Loader2 className="animate-spin" /> Učitavanje projekta…</div></PageLayout>;
   if (error || !project) return <PageLayout><div className="container mx-auto max-w-5xl px-4 py-20"><h1 className="font-heading text-2xl font-extrabold">{error ? "Projekt trenutačno nije moguće učitati." : "Projekt nije pronađen."}</h1><Link to="/projekti" className="mt-5 inline-block font-bold text-primary hover:underline">Povratak na projekte</Link></div></PageLayout>;

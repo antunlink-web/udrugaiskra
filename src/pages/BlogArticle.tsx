@@ -1,4 +1,5 @@
 import { useParams, Link } from "react-router-dom";
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { ArrowLeft, Calendar, Tag } from "lucide-react";
@@ -8,6 +9,8 @@ import {
   getMediaUrl,
   getPublicArticle,
 } from "@/articles/publicApi";
+import { useSeo } from "@/components/Seo";
+import { contentSummary, createSeoMetadata, safeDescription, SITE_NAME } from "@/lib/seo";
 
 const BlogArticle = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -17,6 +20,24 @@ const BlogArticle = () => {
     queryFn: () => getPublicArticle(slug!),
     enabled: Boolean(slug)
   });
+
+  const article = articleQuery.data;
+  const seo = useMemo(() =>
+    article && article.slug === slug
+      ? createSeoMetadata({
+          path: `/novosti/${article.slug}`,
+          title: article.seoTitle?.trim() || `${article.title} | ${SITE_NAME}`,
+          description: safeDescription(
+            article.seoDescription,
+            article.excerpt,
+            contentSummary(article.content),
+          ),
+          image: article.featuredMedia?.url,
+          type: "article",
+        })
+      : null,
+  [article, slug]);
+  useSeo(seo);
 
   if (articleQuery.isLoading) {
     return (
@@ -42,8 +63,6 @@ const BlogArticle = () => {
       </PageLayout>
     );
   }
-
-  const article = articleQuery.data;
 
   if (!article) {
     return (

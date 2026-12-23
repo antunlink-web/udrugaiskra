@@ -20,6 +20,8 @@ export interface PublicArticle {
   excerpt: string;
   content: PublicArticleContentBlock[];
   status: "published";
+  seoTitle?: string | null;
+  seoDescription?: string | null;
   publishedAt: string | null;
   createdAt: string;
   updatedAt: string;
