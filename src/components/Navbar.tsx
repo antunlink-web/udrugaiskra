@@ -11,10 +11,15 @@ const navLinks = [
   { label: "Kreativne radionice", href: "/radionice" },
   { label: "Što radimo", href: "/sto-radimo" },
   { label: "Novosti", href: "/novosti" },
+  { label: "Kalendar", href: "/kalendar" },
   { label: "Volontiraj", href: "/volontiraj" },
-  { label: "Doniraj", href: "/doniraj" },
   { label: "Kontakt", href: "/#contact", anchor: "contact" },
 ];
+
+const secondaryLinks: Record<string, { label: string; href: string }[]> = {
+  "/o-nama": [{ label: "Suradnici", href: "/suradnici" }],
+  "/sto-radimo": [{ label: "Projekti", href: "/projekti" }],
+};
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -64,7 +69,7 @@ const Navbar = () => {
             </div>
           </Link>
 
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden xl:flex items-center gap-1">
             {navLinks.map((link) =>
               link.anchor ? (
                 <a
@@ -75,6 +80,13 @@ const Navbar = () => {
                 >
                   {link.label}
                 </a>
+              ) : secondaryLinks[link.href] ? (
+                <div key={link.href} className="group relative">
+                  <Link to={link.href} className="block px-2.5 py-2 text-[13px] font-semibold text-foreground/70 hover:text-primary rounded-full hover:bg-accent transition-colors whitespace-nowrap">{link.label}</Link>
+                  <div className="invisible absolute left-0 top-full min-w-40 rounded-2xl border border-border bg-card p-2 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                    {secondaryLinks[link.href].map((child) => <Link key={child.href} to={child.href} className="block rounded-xl px-3 py-2 text-sm font-semibold text-foreground/70 hover:bg-accent hover:text-primary">{child.label}</Link>)}
+                  </div>
+                </div>
               ) : (
                 <Link
                   key={link.href}
@@ -88,15 +100,17 @@ const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            <Link
-              to="/doniraj"
-              className="btn-donate !hidden px-5 py-2.5 text-sm lg:!inline-flex"
+            <a
+              href="https://iskrasvjetlosti.com/doniraj"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-donate !hidden px-5 py-2.5 text-sm xl:!inline-flex"
             >
               <Heart size={16} className="fill-current" />
               <span>Doniraj sada</span>
-            </Link>
+            </a>
             <button
-              className="lg:hidden p-2 text-primary rounded-full hover:bg-accent"
+              className="xl:hidden p-2 text-primary rounded-full hover:bg-accent"
               onClick={() => setOpen(!open)}
               aria-label="Toggle menu"
             >
@@ -112,7 +126,7 @@ const Navbar = () => {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="lg:hidden mx-auto max-w-7xl mt-2 rounded-3xl bg-card border border-border shadow-xl overflow-hidden"
+            className="xl:hidden mx-auto max-h-[calc(100vh-7rem)] max-w-7xl mt-2 overflow-y-auto rounded-3xl bg-card border border-border shadow-xl"
           >
             <div className="flex flex-col p-4">
               {navLinks.map((link) =>
@@ -121,29 +135,33 @@ const Navbar = () => {
                     key={link.href}
                     href={link.href}
                     onClick={handleClick(link)}
-                    className="px-4 py-3 text-base font-medium text-foreground hover:bg-accent rounded-xl transition-colors"
+                    className="block px-4 py-3 text-base font-medium text-foreground hover:bg-accent rounded-xl transition-colors"
                   >
                     {link.label}
                   </a>
                 ) : (
+                  <div key={link.href}>
                   <Link
-                    key={link.href}
                     to={link.href}
                     onClick={() => setOpen(false)}
-                    className="px-4 py-3 text-base font-medium text-foreground hover:bg-accent rounded-xl transition-colors"
+                    className="block rounded-xl px-4 py-3 text-base font-medium text-foreground transition-colors hover:bg-accent"
                   >
                     {link.label}
                   </Link>
+                  {secondaryLinks[link.href]?.map((child) => <Link key={child.href} to={child.href} onClick={() => setOpen(false)} className="ml-4 block rounded-xl px-4 py-2 text-sm font-medium text-foreground/70 hover:bg-accent">{child.label}</Link>)}
+                  </div>
                 )
               )}
-              <Link
-                to="/doniraj"
+              <a
+                href="https://iskrasvjetlosti.com/doniraj"
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
                 className="btn-donate mt-3 px-5 py-3 text-base"
               >
                 <Heart size={18} className="fill-current" />
                 <span>Doniraj sada</span>
-              </Link>
+              </a>
             </div>
           </motion.div>
         )}

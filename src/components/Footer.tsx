@@ -31,7 +31,7 @@ const Footer = () => {
               <a href="https://www.facebook.com/Iskra.Svjetlosti.hr/" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-accent text-primary hover:bg-primary hover:text-white flex items-center justify-center transition-colors" aria-label="Facebook">
                 <Facebook size={15} />
               </a>
-              <a href="https://www.instagram.com/iskrasvjetlosti/" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-accent text-primary hover:bg-primary hover:text-white flex items-center justify-center transition-colors" aria-label="Instagram">
+              <a href="https://www.instagram.com/iskra.svjetlosti/" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-accent text-primary hover:bg-primary hover:text-white flex items-center justify-center transition-colors" aria-label="Instagram">
                 <Instagram size={15} />
               </a>
               <a href="#" className="w-9 h-9 rounded-full bg-accent text-primary hover:bg-primary hover:text-white flex items-center justify-center transition-colors" aria-label="YouTube">
@@ -47,10 +47,13 @@ const Footer = () => {
               <Link to="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">Početna</Link>
               <Link to="/o-nama" className="text-sm text-muted-foreground hover:text-primary transition-colors">O nama</Link>
               <Link to="/radionice" className="text-sm text-muted-foreground hover:text-primary transition-colors">Kreativne radionice</Link>
+              <Link to="/projekti" className="text-sm text-muted-foreground hover:text-primary transition-colors">Projekti</Link>
+              <Link to="/suradnici" className="text-sm text-muted-foreground hover:text-primary transition-colors">Suradnici</Link>
               <Link to="/sto-radimo" className="text-sm text-muted-foreground hover:text-primary transition-colors">Što radimo</Link>
               <Link to="/novosti" className="text-sm text-muted-foreground hover:text-primary transition-colors">Novosti</Link>
+              <Link to="/kalendar" className="text-sm text-muted-foreground hover:text-primary transition-colors">Kalendar</Link>
               <Link to="/volontiraj" className="text-sm text-muted-foreground hover:text-primary transition-colors">Volontiraj</Link>
-              <Link to="/doniraj" className="text-sm text-muted-foreground hover:text-primary transition-colors">Doniraj</Link>
+              <a href="https://iskrasvjetlosti.com/doniraj" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-colors">Doniraj</a>
             </div>
           </div>
 

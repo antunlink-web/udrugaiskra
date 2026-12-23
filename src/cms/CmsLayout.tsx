@@ -7,7 +7,9 @@ import {
   LogOut,
   Menu,
   Newspaper,
+  FolderKanban,
   Users,
+  UserRound,
   X,
 } from "lucide-react";
 import {
@@ -15,6 +17,7 @@ import {
   Outlet,
   useNavigate,
 } from "react-router-dom";
+
 import logo from "@/assets/iskra-logo.png";
 import { Button } from "@/components/ui/button";
 import { useCmsAuth } from "./AuthContext";
@@ -50,8 +53,8 @@ export default function CmsLayout() {
       ),
     },
     {
-      label: "Događaji",
-      path: "/iskra/dogadjaji",
+      label: "Radionice",
+      path: "/iskra/radionice",
       icon: CalendarDays,
       visible: hasCmsPermission(
         user,
@@ -59,12 +62,22 @@ export default function CmsLayout() {
       ),
     },
     {
+      label: "Projekti",
+      path: "/iskra/projekti",
+      icon: FolderKanban,
+      visible: hasCmsPermission(user, "events.view"),
+    },
+    {
+      label: "Kalendar",
+      path: "/iskra/kalendar",
+      icon: CalendarDays,
+      visible: hasCmsPermission(user, "events.view"),
+    },
+    {
       label: "Stranice",
       path: "/iskra/stranice",
       icon: FileText,
-      visible:
-        user.role === "editor" ||
-        isAdministrator(user),
+      visible: false,
     },
     {
       label: "Mediji",
@@ -80,6 +93,12 @@ export default function CmsLayout() {
       path: "/iskra/korisnici",
       icon: Users,
       visible: isAdministrator(user),
+    },
+    {
+      label: "Moj profil",
+      path: "/iskra/profil",
+      icon: UserRound,
+      visible: true,
     },
   ].filter((item) => item.visible);
 

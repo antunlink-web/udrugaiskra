@@ -30,7 +30,7 @@ const StickyDonate = () => {
       }`}
     >
       <Link
-        to="/doniraj"
+        to="https://iskrasvjetlosti.com/doniraj"
         aria-label="Doniraj sada"
         className={`relative inline-flex items-center gap-2 px-6 py-4 rounded-full bg-cta text-cta-foreground font-bold text-base shadow-2xl hover:scale-[1.05] transition-transform ${
           pulse ? "animate-pulse-ring" : ""

@@ -13,31 +13,32 @@ const ONama = () => {
         <img src={logoImg} alt="" aria-hidden className="absolute right-0 top-1/2 -translate-y-1/2 w-[420px] opacity-[0.06]" />
         <div className="container mx-auto px-4 relative text-center max-w-3xl">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-primary mb-4">O nama</span>
+            <span className="inline-block text-xs font-bold uppercase tracking-[0.2em] text-primary mb-4">Iskra Svjetlosti</span>
             <h1 className="text-4xl md:text-5xl font-heading font-extrabold text-ink mb-5 leading-tight">
-              Udruga Iskra Svjetlosti
+              Malo više o nama
             </h1>
-            <p className="text-lg text-foreground/75 leading-relaxed">
-              Osnovani 2016. godine, okupljamo odrasle osobe s intelektualnim poteškoćama
-              i kroz kreativne radionice gradimo zajednicu, samopouzdanje i osjećaj pripadnosti.
-            </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Who we are */}
+      {/* About copy supplied by the association */}
       <section className="py-16 md:py-20 bg-background">
-        <div className="container mx-auto px-4 max-w-3xl">
-          <h2 className="text-2xl md:text-3xl font-heading font-extrabold text-ink mb-4">Tko smo mi</h2>
-          <div className="space-y-4 text-foreground/80 leading-relaxed">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <div className="space-y-5 text-foreground/80 leading-relaxed text-base md:text-lg">
             <p>
-              Udruga Iskra Svjetlosti neprofitna je organizacija iz Splita koja okuplja
-              osobe s intelektualnim poteškoćama starije od 21 godinu. Kroz tjedne radionice,
-              terapije, izlete i nastupe pružamo prostor u kojem svaki sudionik može rasti i blistati.
+              Udruga Iskra Svjetlosti iz Splita okuplja odrasle osobe s intelektualnim poteškoćama i pruža im priliku za druženje, razvoj životnih vještina i otkrivanje vlastitih potencijala.
             </p>
             <p>
-              Naš rad počiva na volonterima, voditeljima radionica, roditeljima i donatorima
-              koji zajedno čine toplu i podržavajuću zajednicu.
+              Kroz kreativne, edukativne i sportske radionice naši sudionici razvijaju svoje sposobnosti, stječu nova iskustva i grade samopouzdanje. Svaka radionica prilagođena je njihovim mogućnostima, a vode je stručni suradnici i volonteri.
+            </p>
+            <p>
+              Uz redovite aktivnosti provodimo projekte, organiziramo izlete, predstave, edukacije i volontiranja te stvaramo prostor u kojem svaka osoba može razvijati svoje potencijale i dati svoj doprinos zajednici.
+            </p>
+            <p>
+              Rad Udruge moguć je zahvaljujući donacijama građana, partnerima, volonterima i svima koji vjeruju da svaka osoba zaslužuje priliku.
+            </p>
+            <p className="font-heading font-extrabold text-xl md:text-2xl text-ink pt-3">
+              Ako ne ja, tko? Ako ne sada, kada? Jer zajedno možemo više.
             </p>
           </div>
         </div>
@@ -110,9 +111,15 @@ const ONama = () => {
       </section>
 
       {/* CTA */}
+      <section className="bg-soft py-10">
+        <div className="container mx-auto px-4 max-w-4xl flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div><h2 className="font-heading text-2xl font-extrabold text-ink">Suradnici</h2><p className="mt-2 text-muted-foreground">Upoznajte vanjske suradnike i volontere udruge.</p></div>
+          <Link to="/suradnici" className="text-primary font-bold hover:underline">Upoznaj suradnike →</Link>
+        </div>
+      </section>
       <section className="py-14 bg-soft">
         <div className="container mx-auto px-4 text-center">
-          <Link to="/doniraj" className="btn-donate px-8 py-4 text-base">
+          <Link to="https://iskrasvjetlosti.com/doniraj" className="btn-donate px-8 py-4 text-base">
             <Heart size={18} className="fill-current" /> Podržite naš rad
           </Link>
         </div>

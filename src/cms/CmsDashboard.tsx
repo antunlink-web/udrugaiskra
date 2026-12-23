@@ -5,6 +5,7 @@ import {
   Newspaper,
   Sparkles,
   Users,
+  FolderKanban,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useCmsAuth } from "./AuthContext";
@@ -32,14 +33,28 @@ export default function CmsDashboard() {
       ),
     },
     {
-      title: "Događaji",
-      text: "Radionice, susreti i termini.",
-      path: "/iskra/dogadjaji",
+      title: "Radionice",
+      text: "Upravljanje radionicama i terminima.",
+      path: "/iskra/radionice",
       icon: CalendarDays,
       visible: hasCmsPermission(
         user,
         "events.view",
       ),
+    },
+    {
+      title: "Kalendar",
+      text: "Događanja, termini i ponavljajuće serije.",
+      path: "/iskra/kalendar",
+      icon: CalendarDays,
+      visible: hasCmsPermission(user, "events.view"),
+    },
+    {
+      title: "Projekti",
+      text: "Objava i uređivanje projekata udruge.",
+      path: "/iskra/projekti",
+      icon: FolderKanban,
+      visible: hasCmsPermission(user, "events.view"),
     },
     {
       title: "Stranice",

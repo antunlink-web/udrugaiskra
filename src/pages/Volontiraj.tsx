@@ -3,6 +3,7 @@ import { Heart, Users, Sparkles, Clock } from "lucide-react";
 import PageLayout from "@/components/PageLayout";
 import VolunteerForm from "@/components/VolunteerForm";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import { Link } from "react-router-dom";
 
 const reasons = [
   { icon: Heart, title: "Mijenjajte živote", text: "Vaše vrijeme i pažnja izravno pomažu našim sudionicima da rastu i blistaju." },
@@ -55,6 +56,7 @@ const Volontiraj = () => {
       </section>
 
       {/* Form */}
+      <section className="border-y border-border/70 bg-background py-8"><div className="container mx-auto max-w-2xl px-4 text-center"><p className="text-foreground/75">Upoznajte vanjske suradnike i volontere udruge.</p><Link to="/suradnici" className="mt-3 inline-block font-bold text-primary hover:underline">Suradnici →</Link></div></section>
       <section className="py-12 md:py-16 bg-soft">
         <div className="container mx-auto px-4 max-w-2xl">
           <div className="text-center mb-8">

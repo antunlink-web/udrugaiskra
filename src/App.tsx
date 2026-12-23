@@ -28,6 +28,17 @@ import CmsLogin from "./cms/CmsLogin";
 import CmsLayout from "./cms/CmsLayout";
 import CmsDashboard from "./cms/CmsDashboard";
 import CmsModulePage from "./cms/CmsModulePage";
+import CmsArticlesPage from "./cms/articles/CmsArticlesPage";
+import CmsWorkshopsPage from "./cms/workshops/CmsWorkshopsPage";
+import CmsMediaPage from "./cms/media/CmsMediaPage";
+import CmsUsersPage from "./cms/users/CmsUsersPage";
+import CmsProfilePage from "./cms/CmsProfilePage";
+import Kalendar from "./pages/Kalendar.tsx";
+import CmsCalendarPage from "./cms/calendar/CmsCalendarPage";
+import Projekti from "./pages/Projekti";
+import ProjektDetail from "./pages/ProjektDetail";
+import Suradnici from "./pages/Suradnici";
+import CmsProjectsPage from "./cms/projects/CmsProjectsPage";
 
 const ExternalRedirect = ({ to }: { to: string }) => {
   useEffect(() => {
@@ -54,11 +65,15 @@ const App = () => (
             <Route path="/o-nama" element={<ONama />} />
             <Route path="/sto-radimo" element={<StoRadimo />} />
             <Route path="/radionice" element={<Radionice />} />
+            <Route path="/projekti" element={<Projekti />} />
+            <Route path="/projekti/:slug" element={<ProjektDetail />} />
+            <Route path="/suradnici" element={<Suradnici />} />
             <Route
               path="/radionice/:slug"
               element={<RadionicaDetail />}
             />
             <Route path="/novosti" element={<Novosti />} />
+            <Route path="/kalendar" element={<Kalendar />} />
             <Route
               path="/novosti/:slug"
               element={<BlogArticle />}
@@ -85,24 +100,24 @@ const App = () => (
                 <Route index element={<CmsDashboard />} />
                 <Route
                   path="novosti"
-                  element={<CmsModulePage module="novosti" />}
+                  element={<CmsArticlesPage />}
                 />
                 <Route
-                  path="dogadjaji"
-                  element={<CmsModulePage module="dogadjaji" />}
+                  path="radionice"
+                  element={<CmsWorkshopsPage />}
                 />
+                <Route path="projekti" element={<CmsProjectsPage />} />
+                <Route path="kalendar" element={<CmsCalendarPage />} />
                 <Route
                   path="stranice"
                   element={<CmsModulePage module="stranice" />}
                 />
                 <Route
                   path="mediji"
-                  element={<CmsModulePage module="mediji" />}
+                  element={<CmsMediaPage />}
                 />
-                <Route
-                  path="korisnici"
-                  element={<CmsModulePage module="korisnici" />}
-                />
+                <Route path="korisnici" element={<CmsUsersPage />} />
+                <Route path="profil" element={<CmsProfilePage />} />
               </Route>
             </Route>
 

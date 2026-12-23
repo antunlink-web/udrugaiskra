@@ -20,7 +20,7 @@ const features = [
     icon: Building2,
     title: "Firme",
     description: "Svaka tvrtka u RH može donirati do 5% ukupnih prihoda ostvarenih u prošloj godini humanitarnoj organizaciji neoporezivo.",
-    cta: { label: "Postanite tvrtka donator", to: "/doniraj" },
+    cta: { label: "Postanite tvrtka donator", to: "https://iskrasvjetlosti.com/doniraj" },
   },
   {
     icon: BookOpen,
@@ -274,7 +274,7 @@ const JosipoveStanice = () => {
               <p className="text-primary-foreground/80 mb-8 max-w-lg mx-auto">
                 Pridružite se kao sponzor, roditelj ili volonter i pomozite nam širiti priče koje mijenjaju živote.
               </p>
-              <Link to="/doniraj" className="btn-donate px-8 py-4">
+              <Link to="https://iskrasvjetlosti.com/doniraj" className="btn-donate px-8 py-4">
                 <Heart size={18} className="fill-current" />
                 Podržite nas
               </Link>

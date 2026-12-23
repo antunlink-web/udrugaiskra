@@ -1,9 +1,17 @@
 import { motion } from "framer-motion";
-import { Sprout, Laptop, BookOpen, Building2, Palette, ArrowRight } from "lucide-react";
+import { Sprout, Laptop, BookOpen, Building2, Palette, ArrowRight, FolderKanban } from "lucide-react";
 import { Link } from "react-router-dom";
 import PageLayout from "@/components/PageLayout";
 
 const programs = [
+  {
+    id: "projekti",
+    icon: FolderKanban,
+    title: "Projekti",
+    text: "Pogledajte projekte koje provodimo i saznajte više o njihovim aktivnostima.",
+    to: "/projekti",
+    cta: "Pogledaj projekte",
+  },
   {
     id: "radionice",
     icon: Palette,

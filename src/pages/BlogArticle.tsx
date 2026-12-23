@@ -1,25 +1,66 @@
 import { useParams, Link } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { ArrowLeft, Calendar, Tag } from "lucide-react";
 import PageLayout from "@/components/PageLayout";
-import { getArticleBySlug } from "@/data/articles";
+import {
+  formatArticleDate,
+  getMediaUrl,
+  getPublicArticle,
+} from "@/articles/publicApi";
 
 const BlogArticle = () => {
   const { slug } = useParams<{ slug: string }>();
-  const article = slug ? getArticleBySlug(slug) : undefined;
 
-  if (!article) {
+  const articleQuery = useQuery({
+    queryKey: ["public-article", slug],
+    queryFn: () => getPublicArticle(slug!),
+    enabled: Boolean(slug)
+  });
+
+  if (articleQuery.isLoading) {
+    return (
+      <PageLayout>
+        <div className="py-32 text-center text-muted-foreground">
+          Učitavanje članka...
+        </div>
+      </PageLayout>
+    );
+  }
+
+  if (articleQuery.isError) {
     return (
       <PageLayout>
         <div className="py-32 text-center">
-          <h1 className="text-3xl font-heading font-bold text-foreground mb-4">Članak nije pronađen</h1>
+          <h1 className="text-3xl font-heading font-bold mb-4">
+            Članak trenutačno nije moguće učitati
+          </h1>
           <Link to="/novosti" className="text-primary font-semibold hover:underline">
-            ← Povratak na blog
+            Povratak na novosti
           </Link>
         </div>
       </PageLayout>
     );
   }
+
+  const article = articleQuery.data;
+
+  if (!article) {
+    return (
+      <PageLayout>
+        <div className="py-32 text-center">
+          <h1 className="text-3xl font-heading font-bold mb-4">
+            Članak nije pronađen
+          </h1>
+          <Link to="/novosti" className="text-primary font-semibold hover:underline">
+            Povratak na novosti
+          </Link>
+        </div>
+      </PageLayout>
+    );
+  }
+
+  const imageUrl = getMediaUrl(article.featuredMedia);
 
   return (
     <PageLayout>
@@ -36,17 +77,20 @@ const BlogArticle = () => {
               className="inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:text-primary transition-colors mb-8"
             >
               <ArrowLeft size={16} />
-              Povratak na blog
+              Povratak na novosti
             </Link>
 
             <div className="flex items-center gap-3 mb-6">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-secondary bg-accent px-3 py-1 rounded-full">
                 <Tag size={12} />
-                {article.category}
+                Novosti
               </span>
+
               <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                 <Calendar size={12} />
-                {article.date}
+                {formatArticleDate(
+                  article.publishedAt || article.createdAt
+                )}
               </span>
             </div>
 
@@ -54,36 +98,55 @@ const BlogArticle = () => {
               {article.title}
             </h1>
 
-            <div className="bg-card rounded-[2rem] p-8 md:p-12 border border-border/60" style={{ boxShadow: "var(--shadow-card)" }}>
-              {article.content.map((paragraph, i) => {
-                if (paragraph.startsWith("### ")) {
+            {imageUrl && (
+              <figure className="mb-8">
+                <img
+                  src={imageUrl}
+                  alt={article.featuredMedia?.altText || article.title}
+                  className="w-full rounded-[2rem] object-cover"
+                />
+
+                {article.featuredMedia?.caption && (
+                  <figcaption className="mt-3 text-sm text-center text-muted-foreground">
+                    {article.featuredMedia.caption}
+                  </figcaption>
+                )}
+              </figure>
+            )}
+
+            <div
+              className="bg-card rounded-[2rem] p-8 md:p-12 border border-border/60"
+              style={{ boxShadow: "var(--shadow-card)" }}
+            >
+              {article.content.map((block, index) => {
+                if (block.type === "heading") {
                   return (
-                    <h3 key={i} className="text-xl md:text-2xl font-heading font-semibold text-primary mt-8 mb-4 first:mt-0">
-                      {paragraph.replace("### ", "")}
-                    </h3>
+                    <h2
+                      key={index}
+                      className="text-xl md:text-2xl font-heading font-semibold text-primary mt-8 mb-4 first:mt-0"
+                    >
+                      {block.text}
+                    </h2>
                   );
                 }
-                if (paragraph.startsWith("> ")) {
+
+                if (block.type === "quote") {
                   return (
                     <blockquote
-                      key={i}
+                      key={index}
                       className="border-l-4 border-secondary pl-6 my-6 italic text-primary/80 bg-accent/30 py-3 pr-4 rounded-r-xl"
                     >
-                      {paragraph.replace("> ", "")}
+                      {block.text}
                     </blockquote>
                   );
                 }
+
                 return (
-                  <p key={i} className="text-foreground/80 leading-relaxed mb-4 whitespace-pre-line">
-                    {paragraph.split("**").map((part, j) =>
-                      j % 2 === 1 ? (
-                        <strong key={j} className="text-primary font-semibold">
-                          {part}
-                        </strong>
-                      ) : (
-                        part
-                      )
-                    )}
+                  <p
+                    key={index}
+                    className="text-foreground/80 leading-relaxed mb-4 whitespace-pre-line"
+                  >
+                    {block.text}
                   </p>
                 );
               })}
@@ -97,7 +160,8 @@ const BlogArticle = () => {
                 <ArrowLeft size={16} />
                 Svi članci
               </Link>
-              <Link to="/doniraj" className="btn-donate px-6 py-3 text-sm">
+
+              <Link to="https://iskrasvjetlosti.com/doniraj" className="btn-donate px-6 py-3 text-sm">
                 Podržite nas
               </Link>
             </div>

@@ -58,8 +58,7 @@ const HeroSection = () => {
             transition={{ duration: 0.7, delay: 0.25 }}
             className="text-base md:text-xl text-foreground/75 max-w-2xl mb-9 leading-relaxed"
           >
-            Kreativne radionice namijenjene odraslim osobama s intelektualnim
-            poteškoćama.
+            Ako ne ja, tko? Ako ne sada, kada? Jer zajedno možemo više.
           </motion.p>
 
           <motion.div
@@ -69,7 +68,7 @@ const HeroSection = () => {
             className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center"
           >
             <Link
-              to="/doniraj"
+              to="https://iskrasvjetlosti.com/doniraj"
               className="btn-donate px-9 py-[1.1rem] text-lg hover:scale-[1.03] transition-transform"
             >
               <Heart size={20} className="fill-current" />

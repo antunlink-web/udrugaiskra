@@ -86,7 +86,7 @@ const AboutSection = () => {
                 <ArrowRight size={16} />
               </Link>
               <Link
-                to="/doniraj"
+                to="https://iskrasvjetlosti.com/doniraj"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-card border-2 border-primary text-primary font-semibold text-sm hover:bg-accent transition-colors"
               >
                 Uključi se

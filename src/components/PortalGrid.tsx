@@ -41,7 +41,7 @@ const cards: PortalCard[] = [
     title: "Doniraj",
     description: "Podržite naš rad jednokratno ili mjesečno.",
     icon: Heart,
-    to: "/doniraj",
+    to: "https://iskrasvjetlosti.com/doniraj",
     tint: "linear-gradient(135deg, hsl(0 90% 95%), hsl(15 95% 93%))",
     iconColor: "hsl(0 72% 52%)",
   },
@@ -131,8 +131,7 @@ const PortalGrid = () => {
             Udruga Iskra Svjetlosti
           </h1>
           <p className="text-sm md:text-base text-muted-foreground">
-            Kreativne radionice namijenjene odraslim osobama s intelektualnim
-            poteškoćama.
+            Ako ne ja, tko? Ako ne sada, kada? Jer zajedno možemo više.
           </p>
         </div>
 

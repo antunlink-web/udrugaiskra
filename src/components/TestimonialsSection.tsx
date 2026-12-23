@@ -22,12 +22,6 @@ const testimonials = [
     text: "Volontiranje u Iskri promijenilo je moj pogled na svijet.",
   },
   {
-    name: "Petar B.",
-    role: "Donator",
-    image: "/wp/2023/09/Bozena-Ljusanin.jpg",
-    text: "Nevjerojatna energija i ljudi koji vas nauče što je prava radost.",
-  },
-  {
     name: "Sandra S.",
     role: "Voditeljica radionice",
     image: "/wp/2023/09/Sandra-Sunko.jpg",

@@ -26,7 +26,7 @@ const DonateSection = () => {
               - Sveta Majka Terezija
             </p>
             <Link
-              to="/doniraj"
+              to="https://iskrasvjetlosti.com/doniraj"
               className="btn-donate px-7 py-3 text-base hover:scale-[1.03] transition-transform"
             >
               <Heart size={18} className="fill-current" />
