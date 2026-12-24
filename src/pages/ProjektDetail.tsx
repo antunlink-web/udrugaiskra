@@ -6,7 +6,7 @@ import { projectSections, type ProjectEvent } from "@/projects/types";
 import WorkshopGallery from "@/components/WorkshopGallery";
 import type { WorkshopMedia } from "@/data/workshops";
 import { useSeo } from "@/components/Seo";
-import { contentSummary, createSeoMetadata, safeDescription, SITE_NAME } from "@/lib/seo";
+import { contentSummary, createBreadcrumbStructuredData, createSeoMetadata, safeDescription, SITE_NAME } from "@/lib/seo";
 
 const blocks = [
   ["about", "O projektu i ideji"],
@@ -46,8 +46,9 @@ export default function ProjektDetail() {
   const seo = useMemo(() => {
     if (!project || project.slug !== slug) return null;
     const sections = projectSections(project);
+    const path = `/projekti/${project.slug}`;
     return createSeoMetadata({
-      path: `/projekti/${project.slug}`,
+      path,
       title: project.seoTitle?.trim() || `${project.title} | ${SITE_NAME}`,
       description: safeDescription(
         project.seoDescription,
@@ -56,6 +57,11 @@ export default function ProjektDetail() {
         sections.about,
       ),
       image: project.featuredMedia?.url,
+      structuredData: [createBreadcrumbStructuredData([
+        { name: "Početna", path: "/" },
+        { name: "Projekti", path: "/projekti" },
+        { name: project.title, path },
+      ])],
     });
   }, [project, slug]);
   useSeo(seo);

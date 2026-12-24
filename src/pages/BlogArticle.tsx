@@ -10,7 +10,14 @@ import {
   getPublicArticle,
 } from "@/articles/publicApi";
 import { useSeo } from "@/components/Seo";
-import { contentSummary, createSeoMetadata, safeDescription, SITE_NAME } from "@/lib/seo";
+import {
+  contentSummary,
+  createArticleStructuredData,
+  createBreadcrumbStructuredData,
+  createSeoMetadata,
+  safeDescription,
+  SITE_NAME,
+} from "@/lib/seo";
 
 const BlogArticle = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -22,21 +29,44 @@ const BlogArticle = () => {
   });
 
   const article = articleQuery.data;
-  const seo = useMemo(() =>
-    article && article.slug === slug
-      ? createSeoMetadata({
-          path: `/novosti/${article.slug}`,
-          title: article.seoTitle?.trim() || `${article.title} | ${SITE_NAME}`,
-          description: safeDescription(
-            article.seoDescription,
-            article.excerpt,
-            contentSummary(article.content),
-          ),
+  const seo = useMemo(() => {
+    if (!article || article.slug !== slug) return null;
+
+    const path = `/novosti/${article.slug}`;
+    const structuredDescription =
+      article.seoDescription?.trim() ||
+      article.excerpt?.trim() ||
+      contentSummary(article.content) ||
+      undefined;
+    const description = safeDescription(
+      structuredDescription,
+    );
+
+    return createSeoMetadata({
+      path,
+      title: article.seoTitle?.trim() || `${article.title} | ${SITE_NAME}`,
+      description,
+      image: article.featuredMedia?.url,
+      type: "article",
+      structuredData: [
+        createBreadcrumbStructuredData([
+          { name: "Početna", path: "/" },
+          { name: "Novosti", path: "/novosti" },
+          { name: article.title, path },
+        ]),
+        createArticleStructuredData({
+          title: article.title,
+          path,
+          description: structuredDescription,
           image: article.featuredMedia?.url,
-          type: "article",
-        })
-      : null,
-  [article, slug]);
+          publishedAt: article.publishedAt,
+          updatedAt: article.updatedAt,
+          authorFirstName: article.authorFirstName,
+          authorLastName: article.authorLastName,
+        }),
+      ],
+    });
+  }, [article, slug]);
   useSeo(seo);
 
   if (articleQuery.isLoading) {
